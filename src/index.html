@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite + TS</title>
+
+  <style>
+    @property --fade-out {
+      syntax: '<number>';
+      initial-value: 1;
+      inherits: true;
+    }
+
+    @property --fade-in {
+      syntax: '<number>';
+      initial-value: 0;
+      inherits: true;
+    }
+
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-size: 46px;
+    }
+
+    @keyframes advance {
+      0% {
+        transform: translateY(0);
+        --fade-out: 1;
+        --fade-in: 0
+      }
+
+      100% {
+        transform: translateY(-100%);
+        --fade-out: 0;
+        --fade-in: 1
+      }
+    }
+
+    .clock {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .cylinder {
+      display: grid;
+      width: 30px;
+      text-align: center;
+    }
+
+    .cylinder::before {
+      grid-area: 1/1/1/1;
+      content: attr(data-current);
+      opacity: var(--fade-out, 0.5);
+    }
+
+    .cylinder::after {
+      grid-area: 1/1/1/1;
+      content: attr(data-next);
+      opacity: var(--fade-in, 0.5);
+      transform: translateY(100%);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="clock">
+    <div data-digit="hours-tens" data-wrap="4" class="cylinder"></div>
+    <div data-digit="hours-ones" data-wrap="10" class="cylinder"></div>
+    <div>:</div>
+    <div data-digit="minutes-tens" data-wrap="6" class="cylinder"></div>
+    <div data-digit="minutes-ones" data-wrap="10" class="cylinder"></div>
+    <div>:</div>
+    <div data-digit="seconds-tens" data-wrap="6" class="cylinder small"></div>
+    <div data-digit="seconds-ones" data-wrap="10" class="cylinder small"></div>
+  </div>
+
+  <div id="player"></div>
+
+  <script type="module" src="/main.ts"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+
+</html>
